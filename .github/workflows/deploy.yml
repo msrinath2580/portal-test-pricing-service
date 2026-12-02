@@ -1,0 +1,31 @@
+
+name: Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Target environment
+        type: choice
+        options: [Dev, QA, UAT, Production]
+        default: Dev
+      fail:
+        description: Simulate a failed deployment
+        type: boolean
+        default: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    steps:
+      - name: Deploy (simulated)
+        env:
+          TARGET: ${{ inputs.environment }}
+          SHOULD_FAIL: ${{ inputs.fail }}
+        run: |
+          echo "Deploying $GITHUB_SHA to $TARGET"
+          if [ "$SHOULD_FAIL" = "true" ]; then
+            echo "Simulated deployment failure"
+            exit 1
+          fi
